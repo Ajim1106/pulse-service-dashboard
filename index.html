@@ -1,0 +1,110 @@
+﻿<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Pulse | Service overview</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <nav>
+      <strong
+        ><svg width="34" height="34" viewBox="0 0 34 34">
+          <rect width="34" height="34" rx="10" fill="#b9f675" />
+          <path
+            d="M4 18h7l4-11 5 20 4-12 2 3h4"
+            fill="none"
+            stroke="#171a30"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+          /></svg
+        >Pulse</strong
+      ><b>Overview</b><button id="notes">Data notes ⓘ</button>
+    </nav>
+  </header>
+  <main>
+    <div class="top">
+      <div>
+        <h1>Service overview</h1>
+        <span id="caption">Loading usage…</span>
+      </div>
+      <div class="controls">
+        <select aria-label="Service" id="service">
+          <option value="">All services</option>
+        </select>
+        <button id="period"></button>
+      </div>
+    </div>
+    <section id="cards"></section>
+    <div class="middle">
+      <article>
+        <div class="row">
+          <h2>Daily trends</h2>
+          <div id="tabs"></div>
+        </div>
+        <div id="plot"></div>
+      </article>
+      <aside id="insight"></aside>
+    </div>
+    <article>
+      <div class="row">
+        <h2>Service breakdown <small id="count"></small></h2>
+        <input
+          type="search"
+          id="search"
+          placeholder="Search services…"
+          aria-label="Search services"
+        />
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Requests</th>
+              <th>Errors</th>
+              <th>Error rate</th>
+              <th>Peak daily p95</th>
+              <th>Cost (USD)</th>
+              <th>Error trend</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+  <dialog id="dates">
+    <form>
+      <h2>Date range</h2>
+      <label>From<input required type="date" id="start" /></label
+      ><label>Through<input required type="date" id="end" /></label>
+      <div class="row">
+        <button type="button" id="reset">Full range</button
+        ><button class="apply">Apply</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="info">
+    <h2>Data notes</h2>
+    <p>October 1–30, 2026 · 241 source rows</p>
+    <p>
+      One duplicate payments-api record on Oct 12 was removed. On Oct 19,
+      Payments-API appears alongside payments-api and web-gateway is missing.
+      Both distinct records count toward payments-api pending confirmation.
+      Service totals may be skewed.
+    </p>
+    <p>
+      Cost excludes a negative $130.28 search entry on Oct 9 pending credit
+      verification. Peak daily p95 skips missing values for media-resize on Oct
+      5 and auth-api on Oct 15.
+    </p>
+    <p>
+      Error rate divides total errors by total requests. Rising means an
+      increase of at least 0.5 percentage points across the latest two equal
+      windows of up to seven days. Missing days are gaps.
+    </p>
+    <button class="apply" onclick="this.parentNode.close()">Close</button>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</html>
